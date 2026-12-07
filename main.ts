@@ -8,6 +8,10 @@ import { mkdirSync, writeFileSync, chmodSync } from "node:fs";
 const LINE =
   `2027: rent is paid in grocery points, my bank app says 'lol' instead of a balance, and grandma trades eggs like a hedge fund.`;
 
+// Forecast gate: one line, at most 140 characters, no wrapping.
+if (LINE.length > 140 || LINE.trim() !== LINE) throw new Error("gate");
+console.log(`forecast gate ok: ${LINE.length}/140`);
+
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", LINE, { encoding: "utf8", mode: 0o644 });
 chmodSync("/output/entry.txt", 0o644);
